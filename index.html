@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>India Delimitation Seat Map</title>
+<meta name="description" content="Projected 824 Lok Sabha and 6,216 Assembly seats for India, carved from Census 2011 villages under the 2026 delimitation Bills. Before vs after maps, SC/ST and women's seats, region-wise shifts.">
+<meta property="og:title" content="India Delimitation Seat Map: 824 MP and 6,216 MLA seats on Census 2011">
+<meta property="og:description" content="Before and after maps of every Lok Sabha and Assembly seat, with SC/ST and women's reservation and region-wise seat shifts.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23e8461b'/%3E%3Cpath d='M8 9h7v6H8zM17 9h7v4h-7zM17 15h7v8h-7zM8 17h7v6H8z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Sofia+Sans+Condensed:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a newspaper graphics desk; exact numbers, plain words, the projection labelled as one.
+   IDEA: an election atlas plate you flip between the 2008 seats and the projected new ones.
+   PICTURE: India carved into 824 MP seats (or a state's MLA seats), each seat its own clear colour.
+   COLOUR and TYPE: white ground, ink black, vermilion accent; seats in a six-hue map palette; Sofia Sans Condensed + Instrument Sans.
+   LAYOUT: finding and figures, then map with detail panel, then state table, then method. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f1f1f1);--mute:light-dark(#5d5d5d,#a8a8a8);--line:light-dark(#e3e3e3,#2d2d2d);--soft:light-dark(#f5f5f3,#1b1b1b);--acc:light-dark(#e8461b,#ff6a43);--sc:light-dark(#e8461b,#ff6a43);--st:light-dark(#11806a,#33c2a2);--gen:light-dark(#d4d4d4,#454545)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{--mapline:#ffffff;--mapborder:#1d1d1d}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--mapline:#121212;--mapborder:#bdbdbd}}
+:root[data-theme=dark]{--mapline:#121212;--mapborder:#bdbdbd}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Sofia Sans Condensed",system-ui,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance;margin:0}
+.band{padding:clamp(24px,3.5vw,56px) max(4vw,14px)}.wrap{max-width:1320px;margin:0 auto}
+.note{color:var(--mute);font-size:13px}.scroll{overflow-x:auto}
+button,select,input{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px}
+button{cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.site{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.site .in{max-width:1320px;margin:0 auto;padding:10px max(4vw,14px);display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand{font:800 20px/1 "Sofia Sans Condensed",sans-serif;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand i{width:14px;height:14px;border-radius:3px;background:var(--acc);display:inline-block}
+.nav{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:500;padding:8px 10px;border-radius:8px;white-space:nowrap}
+.nav a:hover,.nav a:focus-visible{background:var(--soft)}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+@media(max-width:700px){.nav{margin-left:0;overflow-x:auto;flex-wrap:nowrap;width:100%}}
+footer.foot{background:var(--soft);border-top:1px solid var(--line)}
+footer.foot .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:24px;font-size:14px;color:var(--mute)}
+footer.foot b{color:var(--ink);display:block;margin-bottom:6px}
+footer.foot a{color:var(--ink)}
+</style>
+<header class="site"><div class="in">
+  <a class="brand" href="#top"><i></i>India Seat Atlas · Delimitation 2026</a>
+  <nav class="nav" aria-label="Sections"><a href="#seat-map">Seat map</a><a href="#states">States</a><a href="#region-shift">Region shift</a><a href="#regionmap">Region map</a><a href="#method">Method</a></nav>
+</div></header>
+
+<style>
+.top h1{font-size:clamp(32px,4.6vw,50px);max-width:24ch}
+.status{margin:12px 0 0;max-width:78ch}.status b{background:var(--acc);color:#fff;padding:1px 6px;border-radius:4px;font-weight:600}
+.kpis{display:grid;gap:0 18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));margin-top:24px;border-top:2px solid var(--ink)}
+.kpi{padding:12px 14px 6px 0;border-bottom:1px solid var(--line)}
+.kpi .v{font:800 clamp(26px,2.6vw,34px)/1 "Sofia Sans Condensed",sans-serif;white-space:nowrap}.kpi .v i{font-style:normal;color:var(--acc)}
+.kpi .l{font-size:14px;color:var(--mute);margin-top:6px}
+</style>
+<header class="band top" id="top"><div class="wrap">
+  <h1>India's 824 new MP seats and their MLA seats, carved from 2011 census villages</h1>
+  <p class="status"><b>Projection, 4 Dec 2026</b> Parliament passed the delimitation Bills on 1 and 3 December, and they now await ratification by state legislatures. No Delimitation Commission has drawn real boundaries yet. These seats follow the Bills' rules on Census 2011 village and town data, so they show what a delimitation would look like, not the official map.</p>
+  <div class="kpis">
+    <div class="kpi"><div class="v">543 → <i>824</i></div><div class="l">MP seats; every state +50%, shares frozen</div></div>
+    <div class="kpi"><div class="v" id="kAC">4,120 → <i>…</i></div><div class="l">MLA seats, each wholly inside one MP seat</div></div>
+    <div class="kpi"><div class="v">±<i id="kDev">…</i>%</div><div class="l">largest gap from a state's equal seat size (MP)</div></div>
+    <div class="kpi"><div class="v">84 → <i id="kSC">…</i></div><div class="l">SC-reserved MP seats</div></div>
+    <div class="kpi"><div class="v">47 → <i id="kST">…</i></div><div class="l">ST-reserved MP seats</div></div>
+  </div>
+</div></header>
+
+<style>
+.mapband{background:var(--soft)}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
+.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent;font-weight:600}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:18px;align-items:start}
+@media(max-width:960px){.grid{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;height:min(80vh,800px);min-height:440px;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+.fig path.u{stroke:var(--mapline);stroke-width:.7;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.fig path.u:hover{stroke:var(--ink);stroke-width:1.4}
+.fig path.sel{stroke:var(--ink);stroke-width:2}
+.fig path.sb{fill:none;stroke:var(--mapline);stroke-width:1.1;vector-effect:non-scaling-stroke;pointer-events:none}
+.fig path.pcb{fill:none;stroke:var(--mapline);stroke-width:1.1;vector-effect:non-scaling-stroke;pointer-events:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);background:var(--bg)}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:5px 9px;border-radius:6px;white-space:nowrap;display:none;z-index:2}
+.zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}.zoom button{width:44px;padding:0;font-size:20px}
+.crumb{position:absolute;left:10px;top:10px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px;font-weight:600;max-width:70%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;font-size:13px;color:var(--mute)}
+.legend span{display:inline-flex;align-items:center;gap:6px}.legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
+</style>
+<section class="band mapband" id="seat-map"><div class="wrap">
+  <div class="bar">
+    <div class="seg" role="group" aria-label="When"><button id="tB" aria-pressed="false">Before (2008)</button><button id="tA" aria-pressed="true">After (projected)</button></div>
+    <div class="seg" role="group" aria-label="Seat level"><button id="lP" aria-pressed="true">MP seats</button><button id="lA" aria-pressed="false">MLA seats</button></div>
+    <select id="stSel" aria-label="State"><option value="">All India</option></select>
+    <select id="col" aria-label="Colour by">
+      <option value="seat">Colour: each seat</option><option value="cat">Colour: SC / ST reserved</option><option value="wom">Colour: women-reserved seats (illustrative)</option><option value="dev">Colour: size vs state average</option>
+      <option value="sc">Colour: SC share</option><option value="st">Colour: ST share</option><option value="mu">Colour: Muslim share (est.)</option>
+      <option value="lit">Colour: literacy (7+)</option><option value="urb">Colour: urban share</option></select>
+    <input id="q" list="qs" placeholder="Find a seat" aria-label="Find a seat"><datalist id="qs"></datalist>
+  </div>
+  <div class="grid">
+    <div><div class="fig" id="fig"><svg id="map" role="img" aria-label="Seat map"></svg><div class="crumb" id="crumb"></div><div class="load" id="load">Loading 2011 seat data…</div><div class="tip" id="tip"></div>
+      <div class="zoom"><button id="zi" aria-label="Zoom in">+</button><button id="zo" aria-label="Zoom out">−</button><button id="zr" aria-label="Reset zoom">⟲</button></div></div>
+      <div class="legend" id="leg"></div><p class="note" id="mnote"></p></div>
+    <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+</div></section>
+
+<style>
+.panel{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px;max-height:min(80vh,800px);overflow:auto}
+.panel h2{font-size:32px}.panel h3{font-size:19px;margin:16px 0 6px;font-family:"Instrument Sans",sans-serif;font-weight:600}
+.sub{color:var(--mute);font-size:14px;margin:4px 0 10px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:2px 9px;border-radius:999px;margin-right:6px;color:#fff}
+.big{display:flex;gap:18px;flex-wrap:wrap;margin:8px 0}.big div{font:800 30px/1 "Sofia Sans Condensed",sans-serif}.big small{display:block;font:500 12px "Instrument Sans",sans-serif;color:var(--mute);margin-top:4px}
+.row{display:grid;grid-template-columns:8.2em minmax(0,1fr) 3.6em;gap:8px;align-items:center;font-size:14px;margin:4px 0}
+.row .t{height:10px;background:var(--line);border-radius:5px;overflow:hidden}.row .t i{display:block;height:100%;background:var(--acc)}
+.row b{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.lnk{all:unset;cursor:pointer;color:var(--acc);font-weight:600;text-decoration:underline;text-underline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-height:36px;font-size:14px;padding:0 10px}
+</style>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;font-size:13px;color:var(--mute);vertical-align:bottom;cursor:pointer;white-space:normal;min-width:5.5em}
+tbody tr{cursor:pointer}tbody tr:hover td{background:var(--soft)}
+.h2{font-size:clamp(28px,3.2vw,40px);margin-bottom:8px}
+</style>
+<section class="band" id="states"><div class="wrap">
+  <h2 class="h2">State by state: fixed MP totals, new MLA totals, equal seats inside</h2>
+  <p class="note" style="max-width:80ch">State shares are frozen, so each state's MP seats rise exactly 50% (PRS table). Inside a state, every seat holds the same 2011 population. Range shows the smallest and largest projected MP seat. Click a row to open that state on the map; click a heading to sort.</p>
+  <div class="scroll"><table id="tbl"><thead></thead><tbody></tbody></table></div>
+</div></section>
+
+
+<style>
+.rg-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 18px}
+.rg{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 7.5em 6.5em;gap:6px 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.rg .nm{font-weight:600}.rg .nm small{display:block;font-weight:400;color:var(--mute);font-size:12px;line-height:1.35}
+.rg .bars{display:grid;gap:4px}.rg .b{height:12px;border-radius:3px;min-width:2px}
+.rg .b.o{background:var(--gen)}.rg .b.n{background:var(--acc)}
+.rg .num{text-align:right;font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap}
+.rg .chg{text-align:right;font:800 22px/1 "Sofia Sans Condensed",sans-serif;white-space:nowrap}
+.up{color:#11806a}.dn{color:var(--acc)}
+.rg-head{font-size:12px;color:var(--mute);border-bottom:1.5px solid var(--ink)}
+.rg-key{display:flex;gap:16px;font-size:13px;color:var(--mute);flex-wrap:wrap}.rg-key i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.movers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:26px}
+.movers ol{margin:6px 0 0;padding-left:1.3em}.movers li{margin:3px 0;font-size:15px}
+@media(max-width:640px){.rg{grid-template-columns:minmax(0,1fr) 6em;}.rg .bars{grid-column:1/-1;order:3}.rg .num{display:none}}
+</style>
+<section class="band" id="region-shift"><div class="wrap">
+  <h2 class="h2">Inside each state: which regions gain or lose seats</h2>
+  <p class="note" style="max-width:82ch">The state's total is fixed, so every region competes for the same pie. "Before" is the share of the state's seats each region holds under today's seats, drawn on the 2001 census (1971 or earlier in Assam, Jharkhand, Arunachal, Manipur and Nagaland). "After" is its share of the projected seats on the 2011 census. Seats are counted as seat-equivalents (a seat split between two regions counts partly to each). Regions are groups of 2011 districts; smaller states and UTs are shown by district. The census counts each big city as one block, so its people are spread over the city's 2008 MLA seats; counts inside big cities are approximate.</p>
+  <div class="rg-bar">
+    <select id="rgSt" aria-label="State for regional shift"></select>
+    <div class="seg" role="group" aria-label="Seat level"><button id="rgP" aria-pressed="true">MP seats</button><button id="rgA" aria-pressed="false">MLA seats</button></div>
+    <div class="rg-key"><span><i style="background:var(--gen)"></i>Share before</span><span><i style="background:var(--acc)"></i>Share after</span></div>
+  </div>
+  <div id="rgBox"></div>
+  <div class="movers" id="movers"></div>
+</div></section>
+
+
+<style>
+.rmband{background:var(--soft)}
+.rm-grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:18px;align-items:start}
+@media(max-width:960px){.rm-grid{grid-template-columns:minmax(0,1fr)}}
+#rmFig{position:relative;height:min(80vh,780px);min-height:440px;background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#rmFig>svg{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none}
+#rmFig path.rr{stroke:var(--mapline);stroke-width:1.1;vector-effect:non-scaling-stroke;cursor:pointer}
+#rmFig path.rr:hover{stroke:var(--ink);stroke-width:1.6}#rmFig path.rr.sel{stroke:var(--ink);stroke-width:2.2}
+#rmFig path.so{fill:none;stroke:var(--mapline);stroke-opacity:1;stroke-width:.7;vector-effect:non-scaling-stroke;pointer-events:none}
+#rmFig path.hl{fill:var(--ink);fill-opacity:.3;stroke:var(--ink);stroke-width:2.4;vector-effect:non-scaling-stroke;pointer-events:none}
+#rmFig text{font:600 12px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--mapline);stroke-width:3px;stroke-linejoin:round;pointer-events:none;text-anchor:middle}
+#rmFig text tspan.t{font-weight:700;font-size:13px}
+.rmp h2{font-size:30px}.rmt{width:100%;border-collapse:collapse;font-size:14px;margin:10px 0}
+.rmt th,.rmt td{padding:6px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}.rmt th:first-child,.rmt td:first-child{text-align:left}
+.seatlist{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 4px}
+.seatlist button{min-height:30px;font-size:13px;padding:0 8px;border-radius:999px}
+.seatlist button.new{border-color:var(--acc)}
+</style>
+<section class="band rmband" id="regionmap"><div class="wrap">
+  <h2 class="h2">Regions on the map: how many MP and MLA seats each region had, and will have</h2>
+  <p class="note" style="max-width:82ch">Each block is a region of the state (smaller states: a district). Labels give whole seats that lie mostly in the region, before (2008 seats) → after (projected). Shading shows the change in the region's share of the state's seats. Turn on seat outlines to see the exact seats; click a region for its seat lists, and a seat in the list to light it up on the map.</p>
+  <div class="bar" style="margin-top:12px">
+    <select id="rmSt" aria-label="State"></select>
+    <select id="rmCol" aria-label="Shade by"><option value="mp">Shade: change in MP share</option><option value="ac">Shade: change in MLA share</option></select>
+    <select id="rmOut" aria-label="Seat outlines"><option value="">No seat outlines</option><option value="mo">Outlines: 2008 MP seats</option><option value="mn">Outlines: new MP seats</option><option value="ao">Outlines: 2008 MLA seats</option><option value="an">Outlines: new MLA seats</option></select>
+  </div>
+  <div class="rm-grid">
+    <div><div id="rmFig"><svg id="rmMap" role="img" aria-label="Regions map"></svg><div class="load" id="rmLoad">Loading regions…</div></div><div class="legend" id="rmLeg"></div></div>
+    <aside class="panel rmp" id="rmPanel"><h2>Tap a region</h2><p class="sub">See its MP and MLA seats before and after, its share of the state, and the exact seats.</p></aside>
+  </div>
+</div></section>
+
+<style>.meth{background:var(--soft)}.meth ol{padding-left:1.2em;max-width:82ch}.meth li{margin:8px 0}</style>
+<section class="band meth" id="method"><div class="wrap">
+  <h2 class="h2">How the seats were carved</h2>
+  <ol>
+    <li><b>Seat totals.</b> MP seats per state from the Constitution (132nd Amendment) Bill: current seats ×1.5, shares frozen until 2051. MLA seats: the Bill makes each Assembly a whole multiple of the state's MP seats and puts every MLA seat inside one MP seat. The Bills don't say how to round 1.5× today's Assembly to a whole multiple, so each state uses the nearest one (UP: 5 per MP seat, 600 in all; Bihar 6, 360). States without an Assembly (Chandigarh, Ladakh, Lakshadweep, Andaman &amp; Nicobar, Dadra–Daman) have MP seats only.</li>
+    <li><b>Building blocks.</b> About 5.9 lakh 2011 villages and towns, each with its Census 2011 Primary Census Abstract figures (population, SC, ST, literacy, sex ratio), joined to village boundary maps (SHRUG, Development Data Lab). State totals match the official census. Big cities, which the census counts as one block, are first split along their 2008 MLA seats (drawn with equal population), then cut into smaller pieces with population shared by area.</li>
+    <li><b>Carving.</b> Each state is split in two again and again until it has its seat count. Each split cuts a random spanning tree of neighbouring villages, which keeps both halves in one piece; out of 60 tries per split, the most balanced, shortest-border cut wins, then border villages are swapped until the halves are within 0.4% of target. MP seats are carved first, then each MP seat is split into its MLA seats. A smoothing pass then hands each border village to the seat that surrounds it most, as long as both seats stay within 2% (MP) or 3.5% (MLA) of the state average. Result: MP seats within about ±4% of the state average and most MLA seats within ±5%; the 2008 Commission worked to about ±10%. Gaps between village maps (forests, rivers, unsurveyed land) go to the nearest village's seat, so seats cover the whole state.</li>
+    <li><b>Reserved seats.</b> SC and ST seat counts follow each state's 2011 SC and ST share (Article 330/332). ST seats go to the seats with the highest ST share, then SC seats to the highest SC share among the rest, as the Bill directs. The Commission also spreads SC seats across the state, and special rules apply in some north-eastern states, so its picks may differ.</li>
+    <li><b>Old-seat links.</b> Every village carries its 2008 MLA seat (SHRUG constituency keys) and its 2019 MP seat (DataMeet boundaries), so each new seat lists the share of its 2011 population that came from each old seat. Assam (2023) and J&amp;K (2022) were redrawn after 2008; their "before" seats are the earlier ones.</li>
+    <li><b>Limits.</b> A real Commission would also follow district and tehsil lines, terrain and public hearings, and would choose the seat names. Names here are each seat's most populous place. Religion shares are estimates from district-level religion tables, because villages have no religion data. Literacy is the official 7-and-over rate.</li>
+  </ol>
+  <p class="note">Sources: <a href="https://prsindia.org/billtrack/the-delimitation-second-bill-2026">PRS India, Delimitation Bills 2026</a> · <a href="https://www.devdatalab.org/shrug">SHRUG 2.2, Development Data Lab (Census 2011 PCA, village polygons, constituency keys; CC BY-NC-SA)</a> · <a href="https://censusindia.gov.in/census.website/data/census-tables">Census of India 2011</a> · <a href="https://github.com/datameet/maps">DataMeet 2019 MP boundaries</a></p>
+</div></section>
+
+<footer class="foot band"><div class="wrap">
+  <div><b>What this is</b>A projection of how a delimitation under the 2026 Bills could redraw India's MP and MLA seats on Census 2011 data. Not an official Delimitation Commission map; seat names and women's seats are illustrative.</div>
+  <div><b>Data</b>Census of India 2011 (Primary Census Abstract), via <a href="https://www.devdatalab.org/shrug">SHRUG 2.2</a> by Development Data Lab (CC BY-NC-SA 4.0); 2008 constituency and 2019 MP boundaries from <a href="https://github.com/datameet/maps">DataMeet</a> (CC BY 4.0); seat totals from <a href="https://prsindia.org/billtrack/the-delimitation-second-bill-2026">PRS India</a>.</div>
+  <div><b>Code and data files</b><a href="https://github.com/Divesh-Kumar-Chordia/india-delimitation-map">github.com/Divesh-Kumar-Chordia/india-delimitation-map</a><br>Derived data is shared under CC BY-NC-SA 4.0, like its SHRUG source.</div>
+</div></footer>
+<script src="d3.min.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>Math.round(n).toLocaleString('en-IN');
+const PAL=['#e15759','#4e79a7','#59a14f','#f28e2b','#b07aa1','#edc948','#76b7b2','#9c755f'];
+const SEQ=['#fde725','#a0da39','#4ac16d','#1fa187','#277f8e','#365c8d','#46327e','#440154'];
+const REL=['Hindu','Muslim','Christian','Sikh','Buddhist','Jain','Other / not stated'];
+let NEWPC,OLDPC,STS,ST={},when='A',lvl='P',stName='',sel=null,stCache={};
+const svg=d3.select('#map'),g=svg.append('g'),gU=g.append('g'),gB=g.append('g');
+const zoom=d3.zoom().scaleExtent([1,60]).on('zoom',e=>g.attr('transform',e.transform));svg.call(zoom);
+$('zi').onclick=()=>svg.transition().call(zoom.scaleBy,1.7);$('zo').onclick=()=>svg.transition().call(zoom.scaleBy,1/1.7);$('zr').onclick=()=>svg.transition().call(zoom.transform,d3.zoomIdentity);
+async function getJSON(u){const r=await fetch(u);if(!r.ok)throw new Error(u);return r.json()}
+let ACI={};async function indiaAC(w){if(!ACI[w]){$('load').textContent='Loading all '+(w==='A'?'6,216 new':'2008')+' MLA seats…';ACI[w]=await getJSON(w==='A'?'data/ac_india_new.json':'data/ac_india_old.json')}return ACI[w].features}
+async function stateData(s){if(!stCache[s])stCache[s]=await getJSON('data/st/'+ST[s].slug+'.json');return stCache[s]}
+function feats(){
+  if(lvl==='P'){const all=(when==='A'?NEWPC:OLDPC).features;return Promise.resolve(stName?all.filter(f=>f.properties.s===stName):all)}
+  if(!stName)return indiaAC(when);
+  return stateData(stName).then(d=>when==='A'?d.acNew:d.acOld)}
+// women's reservation (illustrative): one-third of each state's seats in each category, spread by seat number
+const WCOL={GEN:'#a855f7',SC:'#ec4899',ST:'#6366f1'};
+function womenFlags(fs){if(when!=='A'){fs.forEach(f=>f._w=false);return}
+  const g=d3.group(fs,f=>f.properties.s+'|'+(f.properties.c||'GEN'));
+  for(const arr of g.values()){arr.sort((a,b)=>(a.properties.no||0)-(b.properties.no||0));const n=arr.length,k=Math.round(n/3);
+    arr.forEach(f=>f._w=false);for(let j=0;j<k;j++)arr[Math.min(n-1,Math.floor((j+0.5)*n/k))]._w=true}}
+function avgFor(f){const s=ST[f.properties.s];if(!s)return f.properties.pop;
+  if(lvl==='P')return s.pop/(when==='A'?s.new:s.cur);return s.pop/(when==='A'?s.nac:s.oldac||s.acNow)}
+function colourer(fs){const m=$('col').value;
+  if(m==='seat'){fs.forEach((f,i)=>f._ci=greedy(fs,i));return[f=>PAL[f._ci%PAL.length],null]}
+  if(m==='wom'){if(when!=='A')return[()=>'var(--gen)',[['No women\'s reservation in the 2008 seats','var(--gen)']]];
+    const n=fs.filter(f=>f._w).length;return[f=>f._w?WCOL[f.properties.c||'GEN']:'var(--gen)',[['Women-reserved, general',WCOL.GEN],['Women-reserved within SC',WCOL.SC],['Women-reserved within ST',WCOL.ST],['Open to all',`var(--gen)`],[`${n} of ${fs.length} seats`,'transparent']]]}
+  if(m==='cat')return[f=>({SC:'var(--sc)',ST:'var(--st)'})[f.properties.c]||'var(--gen)',[['General','var(--gen)'],['SC-reserved','var(--sc)'],['ST-reserved','var(--st)']]];
+  if(m==='dev'){const dv=f=>(f.properties.pop/avgFor(f)-1)*100;const br=[-Infinity,-15,-5,-2,2,5,15,Infinity],cl=['#2166ac','#67a9cf','#d1e5f0','#f7f7f7','#fddbc7','#ef8a62','#b2182b'];
+    const lab=['< −15%','−15 to −5%','−5 to −2%','within ±2%','+2 to +5%','+5 to +15%','> +15%'];
+    return[f=>{const v=dv(f);for(let i=0;i<7;i++)if(v<br[i+1])return cl[i]},lab.map((l,i)=>[l,cl[i]])]}
+  const v=m==='mu'?f=>f.properties.rel[1]:f=>f.properties[m];const sc=d3.scaleQuantile(fs.map(v),SEQ);const q=[d3.min(fs,v),...sc.quantiles(),d3.max(fs,v)];
+  return[f=>sc(v(f)),SEQ.map((c,i)=>[`${q[i].toFixed(1)}–${q[i+1].toFixed(1)}%`,c])]}
+// colour each seat so neighbours (by overlapping bounds) differ
+let BB=null;
+function greedy(fs,i){if(i===0){BB=fs.map(f=>d3.geoBounds(f))}
+  const b=BB[i],used=new Set();for(let j=0;j<i;j++){const c=BB[j];if(c[0][0]<=b[1][0]&&b[0][0]<=c[1][0]&&c[0][1]<=b[1][1]&&b[0][1]<=c[1][1])used.add(fs[j]._ci)}
+  for(let k=0;k<PAL.length;k++)if(!used.has(k))return k;return i%PAL.length}
+let drawn=0;
+async function draw(){try{await draw_()}catch(e){$('load').style.display='grid';$('load').textContent='Map error: '+e.message}}
+async function draw_(){
+  const my=++drawn;$('load').style.display='grid';$('load').textContent='Drawing…';
+  let fs;try{fs=await feats()}catch(e){$('load').textContent='Could not load this state.';return}
+  if(my!==drawn)return;
+  const W=$('fig').clientWidth,H=$('fig').clientHeight;
+  const proj=d3.geoMercator().fitExtent([[14,14],[W-14,H-14]],{type:'FeatureCollection',features:fs});const path=d3.geoPath(proj);
+  womenFlags(fs);const [fill,leg]=colourer(fs);
+  gU.selectAll('path').data(fs,f=>f.properties.id).join('path').attr('class',f=>'u'+(sel&&sel.properties.id===f.properties.id?' sel':'')).attr('d',path).style('fill',fill)
+    .on('mousemove',(e,f)=>{const r=$('fig').getBoundingClientRect(),t=$('tip');t.style.display='block';t.textContent=`${f.properties.n} · ${fmt(f.properties.pop)}${f.properties.c&&f.properties.c!=='GEN'?' · '+f.properties.c:''}`;t.style.left=Math.min(e.clientX-r.left+12,r.width-220)+'px';t.style.top=(e.clientY-r.top+14)+'px'})
+    .on('mouseleave',()=>$('tip').style.display='none').on('click',(e,f)=>show(f));
+  // borders: states on India view; MP seat outlines on MLA view
+  let border=[];
+  if(!stName){border=d3.groups(fs,f=>f.properties.s).map(([s,a])=>merge(a))}
+  else if(lvl==='A'&&when==='A'){border=d3.groups(fs,f=>f.properties.pc).map(([s,a])=>merge(a))}
+  gB.selectAll('path').data(border).join('path').attr('class',lvl==='A'&&stName?'pcb':'sb').attr('d',path);
+  $('leg').innerHTML=leg?leg.map(([l,c])=>`<span><i style="background:${c}"></i>${esc(l)}</span>`).join(''):`<span>Each colour is one seat; neighbours differ. ${''}</span>`;
+  $('crumb').textContent=`${stName||'India'} · ${when==='A'?'projected':'2008'} ${lvl==='P'?'MP':'MLA'} seats · ${fs.length}`;
+  $('mnote').textContent=$('col').value==='wom'&&when==='A'?'Women\'s seats: the 106th Amendment reserves about one-third of seats in each state for women, including one-third of its SC and ST seats. The Bill leaves the choice of seats to the Commission, by rotation; this map picks every third seat in seat-number order within each group, so which seats are shown is illustrative, the counts are not.':when==='A'?'Projection on Census 2011 villages under the 2026 Bills. Not an official Delimitation Commission map.':lvl==='P'?'2019 MP boundaries (2008 delimitation) with exact 2011 village totals.':'2008 MLA seats rebuilt from 2011 villages (SHRUG constituency keys).';
+  $('qs').innerHTML=fs.map(f=>`<option value="${esc(f.properties.n+' — '+f.properties.s)}">`).join('');
+  $('load').style.display='none';
+}
+function merge(a){return{type:'Feature',geometry:{type:'MultiPolygon',coordinates:a.flatMap(f=>f.geometry.type==='Polygon'?[f.geometry.coordinates]:f.geometry.coordinates)}}}
+function bars(p){const rows=[['SC',p.sc],['ST',p.st],['Literacy (7+)',p.lit],['Urban',p.urb]];
+  return rows.map(([l,v])=>`<div class="row"><span>${l}</span><span class="t"><i style="width:${Math.min(100,v)}%"></i></span><b>${v.toFixed(1)}%</b></div>`).join('')}
+function relbars(p){return p.rel.map((v,i)=>v>=0.5?`<div class="row"><span>${REL[i]}</span><span class="t"><i style="width:${Math.min(100,v)}%;background:var(--mute)"></i></span><b>${v.toFixed(1)}%</b></div>`:'').join('')}
+function share(list,label){if(!list||!list.length)return'';return`<h3>${label}</h3>`+list.map(([n,v])=>`<div class="row"><span title="${esc(n)}">${esc(n)}</span><span class="t"><i style="width:${Math.min(100,v)}%;background:var(--st)"></i></span><b>${v}%</b></div>`).join('')}
+function show(f){sel=f;gU.selectAll('path').classed('sel',d=>d.properties.id===f.properties.id);
+  const p=f.properties,s=ST[p.s],avg=avgFor(f),dev=(p.pop/avg-1)*100;
+  const tag=(p.c&&p.c!=='GEN'?`<span class="tag" style="background:var(--${p.c.toLowerCase()})">${p.c}-reserved</span>`:'')+(f._w?`<span class="tag" style="background:${WCOL[p.c||'GEN']}">Women-reserved (illustrative)</span>`:'');
+  let h=`<p class="sub" style="margin:0">${esc(p.s)} · ${when==='A'?'projected':'2008'} ${lvl==='P'?'MP':'MLA'} seat${p.no?' no. '+p.no:''}</p><h2>${esc(p.n)}</h2><p class="sub">${tag}${lvl==='A'&&when==='A'?`inside MP seat <button class="lnk" data-pc="${esc(p.pc)}">${esc(p.pcn)}</button>`:''}</p>
+  <div class="big"><div>${fmt(p.pop)}<small>people, Census 2011</small></div><div>${dev>=0?'+':''}${dev.toFixed(1)}%<small>vs state average ${fmt(avg)}</small></div><div>${p.sr}<small>women per 1,000 men</small></div></div>${bars(p)}`;
+  if(when==='A'){h+=share(p.opc,lvl==='P'?'Carved from these old MP seats (share of people)':'Old MP seats it draws from');
+    h+=share(p.oac,'Old MLA seats it draws from (share of people)');
+    if(p.acs){h+=`<h3>Its ${p.acs.length} MLA seats</h3><div class="chips">${p.acs.map((a,i)=>`<button data-ac="${esc(a)}">${i+1}</button>`).join('')}</div><p class="note">Open one to see the MLA seat map for ${esc(p.s)}.</p>`}}
+  else h+=share(p.to,'Now split into these new seats (share of people)');
+  h+=`<h3>Religion (estimated from district tables)</h3>${relbars(p)}`;
+  $('panel').innerHTML=h;
+  $('panel').querySelectorAll('[data-pc]').forEach(b=>b.onclick=async()=>{lvl='P';setBtns();await draw();const t=gU.selectAll('path').data().find(d=>d.properties.id===b.dataset.pc);if(t)show(t)});
+  $('panel').querySelectorAll('[data-ac]').forEach(b=>b.onclick=async()=>{stName=p.s;$('stSel').value=stName;lvl='A';setBtns();svg.call(zoom.transform,d3.zoomIdentity);await draw();const t=gU.selectAll('path').data().find(d=>d.properties.id===b.dataset.ac);if(t)show(t)});
+}
+function intro(){$('panel').innerHTML=`<h2>Tap any seat</h2><p class="sub">See its 2011 population and make-up, whether it is SC, ST or women reserved, and which old seats it was carved from. MLA seats work for all of India or one state.</p>`}
+function setBtns(){$('tB').setAttribute('aria-pressed',when==='B');$('tA').setAttribute('aria-pressed',when==='A');$('lP').setAttribute('aria-pressed',lvl==='P');$('lA').setAttribute('aria-pressed',lvl==='A');
+  const noAC=stName&&!ST[stName].nac;$('lA').disabled=!!noAC;}
+function table(){const cols=[['s','State / UT'],['pop','Population 2011'],['cur','MP now'],['new','MP after'],['pp','People per MP seat'],['rng','MP seat range'],['acNow','MLA now'],['nac','MLA after'],['k','MLA per MP'],['sc','SC MP seats'],['st','ST MP seats']];
+  let key='pop',dir=-1;const val=(x,c)=>c==='pp'?x.pop/x.new:c==='rng'?x.pcmax-x.pcmin:c==='sc'?x.newSC:c==='st'?x.newST:(x[c]??-1);
+  const R=()=>{const rs=[...STS].sort((a,b)=>{const A=val(a,key),B=val(b,key);return(typeof A==='string'?A.localeCompare(B):A-B)*dir});
+    $('tbl').tBodies[0].innerHTML=rs.map(x=>`<tr data-s="${esc(x.s)}"><td>${esc(x.s)}</td><td>${fmt(x.pop)}</td><td>${x.cur}</td><td><b>${x.new}</b></td><td>${fmt(x.pop/x.new)}</td><td>${fmt(x.pcmin)}–${fmt(x.pcmax)}</td><td>${x.acNow??'—'}</td><td><b>${x.nac??'—'}</b></td><td>${x.k??'—'}</td><td>${x.curSC} → <b>${x.newSC}</b></td><td>${x.curST} → <b>${x.newST}</b></td></tr>`).join('');
+    $('tbl').tBodies[0].querySelectorAll('tr').forEach(tr=>tr.onclick=()=>{stName=tr.dataset.s;$('stSel').value=stName;sel=null;setBtns();svg.call(zoom.transform,d3.zoomIdentity);intro();draw();$('fig').scrollIntoView({behavior:'smooth',block:'center'})})};
+  $('tbl').tHead.innerHTML='<tr>'+cols.map(([c,l])=>`<th data-c="${c}">${esc(l)}</th>`).join('')+'</tr>';
+  $('tbl').tHead.onclick=e=>{const c=e.target.closest('th')?.dataset.c;if(!c)return;dir=key===c?-dir:(c==='s'?1:-1);key=c;R()};R()}
+
+// ---- regional shift section (separate from the map and table)
+let RG=null,rgLvl='P';
+function indiaRG(){const tO=543,tN=824,aO=d3.sum(STS,s=>s.acNow||0),aN=d3.sum(STS,s=>s.nac||0),P=d3.sum(STS,s=>s.pop);
+  return{mpOld:tO,mpNew:tN,acOld:aO,acNew:aN,regions:STS.map(s=>({r:s.s,pop:s.pop,ps:100*s.pop/P,d:[],mo:s.cur,mn:s.new,mos:100*s.cur/tO,mns:100*s.new/tN,ao:s.acNow||0,an:s.nac||0,aos:100*(s.acNow||0)/aO,ans:100*(s.nac||0)/aN}))}}
+function rgRender(){const st=$('rgSt').value,d=st?RG[st]:indiaRG();if(!d)return;const P=rgLvl==='P';
+  const hasA=d.acNew!=null;$('rgA').disabled=!hasA;if(!hasA&&!P){rgLvl='P';return rgRender()}
+  $('rgP').setAttribute('aria-pressed',P);$('rgA').setAttribute('aria-pressed',!P);
+  const tO=P?d.mpOld:d.acOld,tN=P?d.mpNew:d.acNew;
+  const rows=d.regions.map(r=>({...r,o:P?r.mo:r.ao,n:P?r.mn:r.an,os:P?r.mos:r.aos,ns:P?r.mns:r.ans})).sort((a,b)=>(b.ns-b.os)-(a.ns-a.os));
+  const mx=Math.max(...rows.map(r=>Math.max(r.os,r.ns)),1);
+  $('rgBox').innerHTML=`<div class="rg rg-head"><span>Region (2011 population share)</span><span>Share of ${st?esc(st)+"'s":'India\'s'} ${P?'MP':'MLA'} seats</span><span class="num">Seats: ${tO} → ${tN}</span><span class="num">Change</span></div>`+
+   rows.map(r=>{let c=r.ns-r.os;if(Math.abs(c)<0.05)c=0;return`<div class="rg"><div class="nm">${esc(r.r)}<small>${r.ps.toFixed(1)}% of people${r.d.length?' · '+esc(r.d.slice(0,8).join(', '))+(r.d.length>8?' …':''):''}</small></div>
+   <div class="bars"><div class="b o" style="width:${r.os/mx*100}%" title="before ${r.os}%"></div><div class="b n" style="width:${r.ns/mx*100}%" title="after ${r.ns}%"></div></div>
+   <div class="num">${r.o.toFixed(1)} → <b>${r.n.toFixed(1)}</b><br><small class="note">${r.os.toFixed(1)}% → ${r.ns.toFixed(1)}%</small></div>
+   <div class="chg ${c>0?'up':c<0?'dn':''}">${c>0?'+':''}${c.toFixed(1)}<small class="note" style="font:500 12px Instrument Sans,sans-serif"> pts</small></div></div>`}).join('')}
+function rgMovers(){const all=[];for(const [st,d] of Object.entries(RG)){if(!d.named)continue;for(const r of d.regions)all.push({st,r:r.r,c:r.mns-r.mos,o:r.mo,n:r.mn})}
+  all.sort((a,b)=>b.c-a.c);const li=x=>`<li><b>${esc(x.r)}</b>, ${esc(x.st)}: ${x.c>0?'+':''}${x.c.toFixed(1)} pts <span class="note">(${x.o.toFixed(1)} → ${x.n.toFixed(1)} MP seats)</span></li>`;
+  $('movers').innerHTML=`<div><h3 style="font-size:22px">Biggest gains in MP seat share</h3><ol>${all.slice(0,8).map(li).join('')}</ol></div><div><h3 style="font-size:22px">Biggest losses in MP seat share</h3><ol>${all.slice(-8).reverse().map(li).join('')}</ol></div>`}
+getJSON('data/regions.json').then(r=>{RG=r;const names=Object.keys(r).sort();$('rgSt').innerHTML='<option value="">All India (states)</option>'+names.map(n=>`<option${n==='Uttar Pradesh'?' selected':''}>${esc(n)}</option>`).join('');
+  $('rgSt').onchange=rgRender;$('rgP').onclick=()=>{rgLvl='P';rgRender()};$('rgA').onclick=()=>{rgLvl='A';rgRender()};rgRender();rgMovers()}).catch(()=>{$('rgBox').textContent='Regional data failed to load.'});
+
+// ---- region map section (separate)
+let RGEO=null,rmSel=null;
+const rsvg=d3.select('#rmMap'),rg=rsvg.append('g'),rgR=rg.append('g'),rgO=rg.append('g'),rgH=rg.append('g'),rgT=rg.append('g');
+const rzoom=d3.zoom().scaleExtent([1,40]).on('zoom',e=>{rg.attr('transform',e.transform);rgT.selectAll('text').attr('transform',function(){const c=this.__c;return c?`translate(${c[0]},${c[1]}) scale(${1/e.transform.k})`:''})});rsvg.call(rzoom);
+const DIV=['#b2182b','#e0785a','#efb59c','var(--gen)','#93bfe2','#4b93c9','#2166ac'],DIVB=[-Infinity,-3,-1,-0.25,0.25,1,3,Infinity],DIVL=['loses > 3 pts','−1 to −3','−0.25 to −1','about the same','+0.25 to +1','+1 to +3','gains > 3 pts'];
+let rmPath=null;
+function rmRow(st,r){return RG[st]?RG[st].regions.find(x=>x.r===r):null}
+async function rmOutlines(st){const k=$('rmOut').value;if(!k)return[];
+  if(!st){if(k==='mo')return OLDPC.features;if(k==='mn')return NEWPC.features;return indiaAC(k==='an'?'A':'B')}
+  if(k==='mo')return OLDPC.features.filter(f=>f.properties.s===st);if(k==='mn')return NEWPC.features.filter(f=>f.properties.s===st);
+  if(!ST[st]||!ST[st].nac)return[];const d=await stateData(st);return k==='ao'?d.acOld:d.acNew}
+async function rmDraw(){const st=$('rmSt').value;$('rmLoad').style.display='grid';
+  try{const fs=st?RGEO.features.filter(f=>f.properties.s===st):RGEO.features;const W=$('rmFig').clientWidth,H=$('rmFig').clientHeight;
+  const proj=d3.geoMercator().fitExtent([[16,16],[W-16,H-16]],{type:'FeatureCollection',features:fs});rmPath=d3.geoPath(proj);
+  const key=$('rmCol').value==='mp'?['mos','mns']:['aos','ans'];
+  const col=f=>{const r=rmRow(f.properties.s,f.properties.r);if(!r||r[key[0]]==null)return'var(--gen)';const c=r[key[1]]-r[key[0]];for(let i=0;i<7;i++)if(c<DIVB[i+1])return DIV[i]};
+  rgR.selectAll('path').data(fs,f=>f.properties.s+f.properties.r).join('path').attr('class',f=>'rr'+(rmSel===f.properties.r?' sel':'')).attr('d',rmPath).style('fill',col).on('click',(e,f)=>rmShow(f.properties.s,f.properties.r));
+  const out=await rmOutlines(st);rgO.selectAll('path').data(out,f=>f.properties.id).join('path').attr('class','so').attr('d',rmPath);
+  rgH.selectAll('path').remove();
+  const hasA=st?RG[st].acNew!=null:false;
+  const lab=(st?fs:[]).map(f=>{const r=rmRow(st,f.properties.r);const p=f.properties.lx!=null?proj([f.properties.lx,f.properties.ly]):rmPath.centroid(f);return{c:p,r}}).filter(x=>x.r&&isFinite(x.c[0]));
+  const t=rgT.selectAll('text').data(lab,d=>d.r.r).join('text').each(function(d){this.__c=d.c}).attr('transform',d=>`translate(${d.c[0]},${d.c[1]})`);
+  t.selectAll('tspan').remove();
+  t.append('tspan').attr('class','t').attr('x',0).attr('dy','-0.5em').text(d=>d.r.r);
+  t.append('tspan').attr('x',0).attr('dy','1.25em').text(d=>`MP ${d.r.mco} → ${d.r.mcn}`);
+  if(hasA)t.append('tspan').attr('x',0).attr('dy','1.2em').text(d=>`MLA ${d.r.aco} → ${d.r.acn}`);
+  $('rmLeg').innerHTML=DIVL.map((l,i)=>`<span><i style="background:${DIV[i]}"></i>${l}</span>`).join('')+`<span>Change in the region's share of ${st?esc(st)+"'s":'its state\'s'} ${$('rmCol').value==='mp'?'MP':'MLA'} seats${st?'':' · pick a state for labels'}</span>`;
+  rsvg.call(rzoom.transform,d3.zoomIdentity);
+  }catch(e){$('rmLoad').textContent='Map error: '+e.message;return}
+  $('rmLoad').style.display='none'}
+function seatName(st,id,k){if(k==='mo'||k==='mn'){const f=(k==='mo'?OLDPC:NEWPC).features.find(f=>f.properties.id===id);return f?f.properties.n:id}
+  const d=stCache[st];if(!d)return id;const f=(k==='ao'?d.acOld:d.acNew).find(f=>f.properties.id===id);return f?f.properties.n:id}
+async function rmShow(st,rn){rmSel=rn;rgR.selectAll('path').classed('sel',f=>f.properties.r===rn);const r=rmRow(st,rn),d=RG[st],hasA=d.acNew!=null;
+  if(hasA&&ST[st]&&ST[st].nac)await stateData(st);
+  const line=(lab,wo,wn,so,sn,eo,en,tO,tN)=>`<tr><td>${lab}</td><td>${wo} → <b>${wn}</b></td><td>${so.toFixed(1)}% → <b>${sn.toFixed(1)}%</b></td><td class="${sn-so>0.05?'up':sn-so<-0.05?'dn':''}"><b>${sn-so>0?'+':''}${(sn-so).toFixed(1)}</b></td></tr>`;
+  let h=`<p class="sub" style="margin:0">${esc(st)}</p><h2>${esc(rn)}</h2><p class="sub">${r.ps.toFixed(1)}% of ${esc(st)}'s people (${fmt(r.pop)}) · ${esc(r.d.join(', '))}</p>
+  <table class="rmt"><tr><th></th><th>Seats</th><th>Share of state</th><th>Pts</th></tr>${line('MP',r.mco,r.mcn,r.mos,r.mns)}${hasA?line('MLA',r.aco,r.acn,r.aos,r.ans):''}</table>
+  <p class="note">Whole seats = seats lying mostly in this region. Counting split seats fractionally: MP ${r.mo.toFixed(1)} → ${r.mn.toFixed(1)}${hasA?`, MLA ${r.ao.toFixed(1)} → ${r.an.toFixed(1)}`:''}.</p>`;
+  const L={mo:'MP seats before (2008)',mn:'MP seats after (projected)',ao:'MLA seats before (2008)',an:'MLA seats after (projected)'};
+  for(const k of ['mo','mn','ao','an']){const ids=r.seats&&r.seats[k];if(!ids)continue;
+    h+=`<h3>${L[k]} · ${ids.length}</h3><div class="seatlist">${ids.map(id=>({id,n:seatName(st,id,k)})).sort((a,b)=>a.n.localeCompare(b.n)).map(x=>`<button class="${k[1]==='n'?'new':''}" data-k="${k}" data-id="${esc(x.id)}">${esc(x.n)}</button>`).join('')}</div>`}
+  $('rmPanel').innerHTML=h;
+  $('rmPanel').querySelectorAll('[data-id]').forEach(b=>b.onclick=async()=>{const k=b.dataset.k;let pool=k==='mo'?OLDPC.features:k==='mn'?NEWPC.features:(await stateData(st))[k==='ao'?'acOld':'acNew'];
+    const f=pool.find(f=>f.properties.id===b.dataset.id);if(!f||!rmPath)return;rgH.selectAll('path').data([f]).join('path').attr('class','hl').attr('d',rmPath);
+    $('rmPanel').querySelectorAll('[data-id]').forEach(x=>x.style.background=x===b?'var(--ink)':'');$('rmPanel').querySelectorAll('[data-id]').forEach(x=>x.style.color=x===b?'var(--bg)':'')});
+}
+Promise.all([getJSON('data/regions_geo.json'),new Promise(res=>{const w=()=>RG&&NEWPC&&OLDPC?res():setTimeout(w,200);w()})]).then(([g])=>{RGEO=g;
+  const names=[...new Set(g.features.map(f=>f.properties.s))].sort();$('rmSt').innerHTML='<option value="">All India (every region)</option>'+names.map(n=>`<option${n==='Uttar Pradesh'?' selected':''}>${esc(n)}</option>`).join('');
+  $('rmSt').onchange=()=>{rmSel=null;$('rmPanel').innerHTML='<h2>Tap a region</h2><p class="sub">See its MP and MLA seats before and after, its share of the state, and the exact seats.</p>';rmDraw()};$('rmCol').onchange=rmDraw;$('rmOut').onchange=rmDraw;rmDraw();
+  let rt2;new ResizeObserver(()=>{clearTimeout(rt2);rt2=setTimeout(rmDraw,200)}).observe($('rmFig'))}).catch(()=>{$('rmLoad').textContent='Region map failed to load.'});
+(async()=>{try{
+  STS=await getJSON('data/states.json');STS.forEach(s=>ST[s.s]=s);$('load').textContent='Loading MP seats…';
+  [NEWPC,OLDPC]=await Promise.all([getJSON('data/pc_new.json'),getJSON('data/pc_old.json')]);
+  $('kAC').innerHTML=`4,120 → <i>${fmt(d3.sum(STS,s=>s.nac||0))}</i>`;$('kSC').textContent=d3.sum(STS,s=>s.newSC);$('kST').textContent=d3.sum(STS,s=>s.newST);
+  $('kDev').textContent=d3.max(STS.filter(s=>s.new>2),s=>Math.max(s.pcmax/(s.pop/s.new)-1,1-s.pcmin/(s.pop/s.new))*100).toFixed(1);
+  $('stSel').innerHTML+=STS.map(s=>s.s).sort().map(s=>`<option>${esc(s)}</option>`).join('');
+  $('tB').onclick=()=>{when='B';sel=null;setBtns();intro();draw()};$('tA').onclick=()=>{when='A';sel=null;setBtns();intro();draw()};
+  $('lP').onclick=()=>{lvl='P';sel=null;setBtns();intro();draw()};
+  $('lA').onclick=()=>{lvl='A';sel=null;setBtns();intro();svg.call(zoom.transform,d3.zoomIdentity);draw()};
+  $('stSel').onchange=()=>{stName=$('stSel').value;if(stName&&!ST[stName].nac)lvl='P';sel=null;setBtns();intro();svg.call(zoom.transform,d3.zoomIdentity);draw()};
+  $('col').onchange=draw;
+  $('q').onchange=()=>{const n=$('q').value.split(' — ')[0];const t=gU.selectAll('path').data().find(d=>d.properties.n===n);if(t)show(t)};
+  setBtns();intro();table();await draw();let rt;const ro=new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(draw,150)});ro.observe($('fig'));
+}catch(e){$('load').textContent='Map data failed to load. Try reloading the page.'}})();
+}
+</script>
+</body>
+</html>
