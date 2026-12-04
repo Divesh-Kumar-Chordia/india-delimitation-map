@@ -65,7 +65,7 @@ footer.foot a{color:var(--ink)}
   <p class="status"><b>Projection, 4 Dec 2026</b> Parliament passed the delimitation Bills on 1 and 3 December, and they now await ratification by state legislatures. No Delimitation Commission has drawn real boundaries yet. These seats follow the Bills' rules on Census 2011 village and town data, so they show what a delimitation would look like, not the official map.</p>
   <div class="kpis">
     <div class="kpi"><div class="v">543 → <i>824</i></div><div class="l">MP seats; every state +50%, shares frozen</div></div>
-    <div class="kpi"><div class="v" id="kAC">4,120 → <i>…</i></div><div class="l">MLA seats, each wholly inside one MP seat</div></div>
+    <div class="kpi"><div class="v" id="kAC">4,123 → <i>…</i></div><div class="l">MLA seats, each wholly inside one MP seat</div></div>
     <div class="kpi"><div class="v">±<i id="kDev">…</i>%</div><div class="l">largest gap from a state's equal seat size (MP)</div></div>
     <div class="kpi"><div class="v">84 → <i id="kSC">…</i></div><div class="l">SC-reserved MP seats</div></div>
     <div class="kpi"><div class="v">47 → <i id="kST">…</i></div><div class="l">ST-reserved MP seats</div></div>
@@ -253,7 +253,7 @@ function colourer(fs){const m=$('col').value;
   if(m==='wom'){if(when!=='A')return[()=>'var(--gen)',[['No women\'s reservation in the 2008 seats','var(--gen)']]];
     const n=fs.filter(f=>f._w).length;return[f=>f._w?WCOL[f.properties.c||'GEN']:'var(--gen)',[['Women-reserved, general',WCOL.GEN],['Women-reserved within SC',WCOL.SC],['Women-reserved within ST',WCOL.ST],['Open to all',`var(--gen)`],[`${n} of ${fs.length} seats`,'transparent']]]}
   if(m==='cat')return[f=>({SC:'var(--sc)',ST:'var(--st)'})[f.properties.c]||'var(--gen)',[['General','var(--gen)'],['SC-reserved','var(--sc)'],['ST-reserved','var(--st)']]];
-  if(m==='dev'){const dv=f=>(f.properties.pop/avgFor(f)-1)*100;const br=[-Infinity,-15,-5,-2,2,5,15,Infinity],cl=['#2166ac','#67a9cf','#d1e5f0','#f7f7f7','#fddbc7','#ef8a62','#b2182b'];
+  if(m==='dev'){const dv=f=>(f.properties.pop/avgFor(f)-1)*100;const br=[-Infinity,-15,-5,-2,2,5,15,Infinity],cl=['#2166ac','#4b93c9','#93bfe2','var(--gen)','#efb59c','#e0785a','#b2182b'];
     const lab=['< −15%','−15 to −5%','−5 to −2%','within ±2%','+2 to +5%','+5 to +15%','> +15%'];
     return[f=>{const v=dv(f);for(let i=0;i<7;i++)if(v<br[i+1])return cl[i]},lab.map((l,i)=>[l,cl[i]])]}
   const v=m==='mu'?f=>f.properties.rel[1]:f=>f.properties[m];const sc=d3.scaleQuantile(fs.map(v),SEQ);const q=[d3.min(fs,v),...sc.quantiles(),d3.max(fs,v)];
@@ -390,7 +390,7 @@ Promise.all([getJSON('data/regions_geo.json'),new Promise(res=>{const w=()=>RG&&
 (async()=>{try{
   STS=await getJSON('data/states.json');STS.forEach(s=>ST[s.s]=s);$('load').textContent='Loading MP seats…';
   [NEWPC,OLDPC]=await Promise.all([getJSON('data/pc_new.json'),getJSON('data/pc_old.json')]);
-  $('kAC').innerHTML=`4,120 → <i>${fmt(d3.sum(STS,s=>s.nac||0))}</i>`;$('kSC').textContent=d3.sum(STS,s=>s.newSC);$('kST').textContent=d3.sum(STS,s=>s.newST);
+  $('kAC').innerHTML=`${fmt(d3.sum(STS,s=>s.acNow||0))} → <i>${fmt(d3.sum(STS,s=>s.nac||0))}</i>`;$('kSC').textContent=d3.sum(STS,s=>s.newSC);$('kST').textContent=d3.sum(STS,s=>s.newST);
   $('kDev').textContent=d3.max(STS.filter(s=>s.new>2),s=>Math.max(s.pcmax/(s.pop/s.new)-1,1-s.pcmin/(s.pop/s.new))*100).toFixed(1);
   $('stSel').innerHTML+=STS.map(s=>s.s).sort().map(s=>`<option>${esc(s)}</option>`).join('');
   $('tB').onclick=()=>{when='B';sel=null;setBtns();intro();draw()};$('tA').onclick=()=>{when='A';sel=null;setBtns();intro();draw()};
